@@ -1,0 +1,112 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the Catalog.xls "Testing" sheet read by PROC IMPORT in assignment-01.sas */
+4          data work.Catalog;
+5          input CustomerID Money NGIF RFA1 RAMN Order;
+6          datalines;
+27         ;
+28         run;
+
+NOTE: The data set WORK.CATALOG has 20 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         libname mydata '.';
+NOTE: Libref MYDATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_b50e7e0c6a75496b9e16bc8c0abdb1bf
+31         data mydata.catalog;
+32         set work.Catalog;
+33         run;
+
+NOTE: There were 20 observations read from the data set WORK.CATALOG.
+NOTE: The data set MYDATA.CATALOG has 20 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         /* Q2 */
+36         DATA mydata.Catalog_Prospect;
+37         SET mydata.Catalog;
+38         IF (Money =< 20) THEN Prospect = 0;
+39         IF (Money > 20)THEN Prospect = 1;
+40         Proc Print data = mydata.catalog_prospect;
+
+NOTE: There were 20 observations read from the data set MYDATA.CATALOG.
+NOTE: The data set MYDATA.CATALOG_PROSPECT has 20 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41         RUN;
+
+NOTE: There were 20 observations read from the data set MYDATA.CATALOG_PROSPECT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         /* Q6 */
+44         data  mydata.ques6;
+45         set mydata.catalog;
+46         IF NGIF >= 2;
+47         run;
+
+NOTE: There were 20 observations read from the data set MYDATA.CATALOG.
+NOTE: The data set MYDATA.QUES6 has 15 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48         PROC SORT DATA = mydata.ques6;
+49         BY NGIF Money;
+50         run;
+NOTE: There were 15 observations read from the data set MYDATA.QUES6.
+NOTE: The data set MYDATA.QUES6 has 15 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51
+52         proc print data = mydata.ques6(firstobs=1 obs=10);
+53         VAR CustomerID NGIF Money Order;
+54         Title "First 10 Observations";
+55         run;
+
+NOTE: There were 10 observations read from the data set MYDATA.QUES6.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57         /* Q7 */
+58         Proc Means data = Mydata.Ques6;
+59         Run;
+NOTE: There were 15 observations read from the data set MYDATA.QUES6.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60
+61         /* Q8 */
+62         Proc freq data=mydata.catalog;
+63         tables NGIF NGIF*order;
+64         run;
+NOTE: There were 20 observations read from the data set MYDATA.CATALOG.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_sbg_simulation",
+  "source_file": "assignment-02.sas",
+  "source_blob_sha": "979c278c83f791110fece191acd2520d81b5ea58",
+  "source_commit": "41b179f6a734bfee15321257f82699356dae8bfe",
+  "notes": "Q3 simulation of 1000 customers over 12 periods, SQL count and SGPLOT; unmodified."
+}

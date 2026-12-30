@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-30T07:50:00Z",
+  "_captured_run_id": "r_b50e7e0c6a75496b9e16bc8c0abdb1bf",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.CATALOG has 20 observations and 6 variables.",
+    "NOTE: The data set MYDATA.CATALOG has 20 observations and 6 variables.",
+    "NOTE: The data set MYDATA.CATALOG_PROSPECT has 20 observations and 7 variables.",
+    "NOTE: The data set MYDATA.QUES6 has 15 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

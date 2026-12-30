@@ -1,0 +1,57 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          DATA simulated (drop=x);
+4          CALL streaminit(123);
+5              DO i=1 to 1000;	/* simulate 1000 customers */
+6                DO t=1 to 12;	/* t represent period */
+7                x=rand('BERNOULLI',rand('BETA',0.6681,3.8061));	/* here we use the
+8                                                                theta we got */
+9                IF x=1 THEN leave;
+10               END;
+11               OUTPUT;
+12             END;
+13         RUN;
+
+NOTE: The data set WORK.SIMULATED has 1000 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+14
+15         PROC sql;  /* count how many customers leave in each period */
+16         create table sumtable as
+17         select t as period, count(i) as lost from simulated
+18         group by t;
+NOTE: Table WORK.SUMTABLE created, with 12 rows and 2 columns.
+19         QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+20         DATA sumtable2;
+21           set sumtable;
+22           retain remain 1000;
+23           remain = remain - lost;
+24         RUN;
+
+NOTE: There were 12 observations read from the data set WORK.SUMTABLE.
+NOTE: The data set WORK.SUMTABLE2 has 12 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25         PROC sgplot data=sumtable2;
+26           scatter x = period y = remain;
+27           title "Survival Behaviour of Customers";
+28         RUN;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+29

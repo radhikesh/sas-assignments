@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-30T07:50:00Z",
+  "_captured_run_id": "r_6bc09571c37e490ca3c6218c79bfe997",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SIMULATED has 1000 observations and 2 variables.",
+    "NOTE: The data set WORK.SUMTABLE2 has 12 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

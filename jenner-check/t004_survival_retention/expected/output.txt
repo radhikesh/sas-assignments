@@ -1,0 +1,13 @@
+                                                   The Jenner System            07:44 Wednesday, December 30, 2026     1
+
+                                            Obs    year    customers    Lost
+
+                                             1       1        631        369
+                                             2       2        468        163
+                                             3       3        382         86
+                                             4       4        326         56
+                                             5       5        289         37
+                                             6       6        262         27
+                                             7       7        241         21
+                                             8       8          0        241
+

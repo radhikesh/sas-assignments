@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_catalog_prospect_freq",
+  "source_file": "assignment-01.sas",
+  "source_blob_sha": "6f76cc55bdb6c98864c1e0a270ce04ac9bc5bec5",
+  "source_commit": "41b179f6a734bfee15321257f82699356dae8bfe",
+  "notes": "Q2 and Q6-Q8 (prospect flag, sorted subset, PROC MEANS, PROC FREQ) run on 20 mock rows standing in for the Catalog.xls Testing sheet; PROC IMPORT and the hardcoded E: libname replaced by a datalines step and a local libname."
+}

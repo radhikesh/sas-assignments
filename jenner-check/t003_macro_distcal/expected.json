@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-30T07:50:00Z",
+  "_captured_run_id": "r_18e4f06e99ba41f6b9622ba3b4cc7c02",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.DISTVAL has 1000 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

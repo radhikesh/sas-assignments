@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_survival_retention",
+  "source_file": "assignment-02.sas",
+  "source_blob_sha": "979c278c83f791110fece191acd2520d81b5ea58",
+  "source_commit": "41b179f6a734bfee15321257f82699356dae8bfe",
+  "notes": "Q1 s4/s3 data steps run on 8 mock rows standing in for mydata.survival; libname set to local dir."
+}

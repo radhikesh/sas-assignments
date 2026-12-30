@@ -1,0 +1,66 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the "survival" dataset: customers still active at the start of each year */
+4          libname mydata '.';
+NOTE: Libref MYDATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_aab95b73b5b6434faedec0af314af646
+5          data mydata.survival;
+6          input year customers;
+7          datalines;
+16         ;
+17         run;
+
+NOTE: The data set MYDATA.SURVIVAL has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         data mydata.s4;
+20         set mydata.survival end = eof;
+21         output;
+22         if eof then do
+23         year =year +1;
+24         customers = 0;
+25         output;
+26         end;
+27         run;
+
+NOTE: There were 8 observations read from the data set MYDATA.SURVIVAL.
+NOTE: The data set MYDATA.S4 has 9 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28         data mydata.s3;
+29         set mydata.s4;
+30         keep year customers lost;
+31         retain HoldCustomers;
+32         Lost = HoldCustomers - Customers;
+33         HoldCustomers = Customers;
+34         if year > 0;
+35         run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 32:22
+
+NOTE: There were 9 observations read from the data set MYDATA.S4.
+NOTE: The data set MYDATA.S3 has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36         proc print data = mydata.s3;
+37         run;
+
+NOTE: There were 8 observations read from the data set MYDATA.S3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
